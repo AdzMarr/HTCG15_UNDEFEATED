@@ -55,7 +55,21 @@
       min-height: 100dvh;
       line-height: 1.45;
       overflow-x: hidden;
-      /* Subtle Holytown Colts Red & Black home-kit vertical stripes + stadium floodlight */
+      background-color: var(--bg-base);
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      justify-content: center;
+      padding-bottom: max(2rem, env(safe-area-inset-bottom));
+    }
+
+    /* Fixed pseudo-layer avoids iOS Safari background-attachment:fixed scroll glitches */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
       background-color: var(--bg-base);
       background-image:
         radial-gradient(ellipse 95% 48% at 50% -4%, rgba(220, 38, 38, 0.42) 0%, rgba(220, 38, 38, 0.08) 42%, transparent 72%),
@@ -67,10 +81,6 @@
           rgba(0, 0, 0, 0) 26px,
           rgba(0, 0, 0, 0) 52px
         );
-      background-attachment: fixed;
-      display: flex;
-      justify-content: center;
-      padding-bottom: max(2rem, env(safe-area-inset-bottom));
     }
 
     /* Full-bleed mobile-first shell; framed stadium card on tablet/desktop */
@@ -875,7 +885,7 @@
           </a>
         </div>
         <div class="video-frame">
-          <video class="media-player" controls playsinline preload="metadata">
+          <video class="media-player" controls playsinline preload="metadata" poster="action_poster.svg?v=1">
             <source src="holytown_colts_2015_action_video.mp4?v=2#t=1.000" type="video/mp4">
             Your browser does not support the video tag.
           </video>
@@ -896,7 +906,7 @@
           </a>
         </div>
         <div class="video-frame">
-          <video class="media-player" controls playsinline preload="metadata">
+          <video class="media-player" controls playsinline preload="metadata" poster="celebration_poster.svg?v=1">
             <source src="holytown_colts_2015_celebration.mp4?v=2#t=1.000" type="video/mp4">
             Your browser does not support the video tag.
           </video>
@@ -953,7 +963,7 @@
                 <span></span><span></span><span></span><span></span>
               </div>
             </div>
-            <p class="audio-track-sub">Full Bounce Celebration Anthem • MP3</p>
+            <p class="audio-track-sub">Bounce Celebration Anthem • MP3</p>
           </div>
           <a href="Holytown%20Colts%20Celebration.mp3?v=2" download="Holytown-Colts-Celebration.mp3" class="icon-dl-btn" aria-label="Download Celebration Audio MP3" title="Download MP3">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -994,7 +1004,7 @@
               title="HTCG15-2026 Season Photo and Video Gallery">
             </iframe>
           </div>
-          <p class="gallery-hint">Tap any photo above to preview, or open the full Google Drive folder below for quick downloads.</p>
+          <p class="gallery-hint">Tap any photo above to preview. If the box stays blank on iPhone/Safari or in-app browsers, tap the gold button below to open directly in Google Drive.</p>
           <a
             href="https://drive.google.com/drive/folders/1t4ARI--VUpbZGgkQM3V29_Afp6B6BZWT?usp=sharing"
             target="_blank"
@@ -1138,6 +1148,7 @@
       const curEl = card.querySelector('[data-cur-time]');
       const durEl = card.querySelector('[data-dur-time]');
       let isSeeking = false;
+      let pendingSeek = null;
 
       const syncPlayUI = () => {
         const playing = !audio.paused && !audio.ended;
@@ -1156,9 +1167,17 @@
       });
 
       audio.addEventListener('loadedmetadata', () => {
-        if (Number.isFinite(audio.duration)) {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
           seek.max = audio.duration;
           durEl.textContent = formatTime(audio.duration);
+          if (pendingSeek !== null) {
+            const clamped = Math.min(audio.duration, Math.max(0, pendingSeek));
+            audio.currentTime = clamped;
+            seek.value = clamped;
+            updateSliderFill(seek);
+            curEl.textContent = formatTime(clamped);
+            pendingSeek = null;
+          }
         }
       });
 
@@ -1181,17 +1200,27 @@
         curEl.textContent = '0:00';
       });
 
-      seek.addEventListener('pointerdown', () => { isSeeking = true; });
+      const startSeek = () => { isSeeking = true; };
+      const endSeek = () => { isSeeking = false; };
+      seek.addEventListener('pointerdown', startSeek);
+      seek.addEventListener('touchstart', startSeek, { passive: true });
       seek.addEventListener('input', () => {
         updateSliderFill(seek);
         curEl.textContent = formatTime(parseFloat(seek.value));
       });
       seek.addEventListener('change', () => {
-        if (audio.readyState === 0) audio.load();
-        audio.currentTime = parseFloat(seek.value);
+        const targetTime = parseFloat(seek.value);
+        if (audio.readyState < 1 || !Number.isFinite(audio.duration)) {
+          pendingSeek = targetTime;
+          audio.preload = 'metadata';
+          audio.load();
+        } else {
+          audio.currentTime = Math.min(audio.duration, Math.max(0, targetTime));
+        }
         isSeeking = false;
       });
-      seek.addEventListener('pointerup', () => { isSeeking = false; });
+      seek.addEventListener('pointerup', endSeek);
+      seek.addEventListener('touchend', endSeek);
     });
 
     // 5. Accessible Tab Switcher (lazy-loads Drive iframe + audio metadata on first open)

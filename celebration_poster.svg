@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <pattern id="stripes2" width="96" height="540" patternUnits="userSpaceOnUse">
+      <rect width="48" height="540" fill="#991b1b" opacity="0.45"/>
+      <rect x="48" width="48" height="540" fill="#09090d"/>
+    </pattern>
+    <radialGradient id="glow2" cx="50%" cy="24%" r="65%">
+      <stop offset="0%" stop-color="#eab308" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#09090d" stop-opacity="0.76"/>
+      <stop offset="100%" stop-color="#07070a" stop-opacity="0.96"/>
+    </radialGradient>
+    <linearGradient id="gold2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="#09090d"/>
+  <rect width="960" height="540" fill="url(#stripes2)"/>
+  <rect width="960" height="540" fill="url(#glow2)"/>
+  <rect x="0" y="0" width="960" height="6" fill="url(#gold2)"/>
+  <rect x="0" y="534" width="960" height="6" fill="url(#gold2)"/>
+  <rect x="315" y="64" width="330" height="40" rx="20" fill="#facc15" fill-opacity="0.16" stroke="#facc15" stroke-opacity="0.7" stroke-width="2"/>
+  <text x="480" y="90" text-anchor="middle" fill="#fde047" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing="3">UNBEATEN LEAGUE CAMPAIGN</text>
+  <text x="480" y="182" text-anchor="middle" fill="#ffffff" font-family="Impact, Arial Narrow, sans-serif" font-size="68" font-weight="900" letter-spacing="2">UNDEFEATED CELEBRATION</text>
+  <text x="480" y="226" text-anchor="middle" fill="#facc15" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" letter-spacing="4">SQUAD #1–#14 SPOTLIGHT • KEIR HARDIE</text>
+  <circle cx="480" cy="340" r="56" fill="url(#gold2)" stroke="#ffffff" stroke-width="3"/>
+  <polygon points="464,314 510,340 464,366" fill="#09090d"/>
+  <text x="480" y="454" text-anchor="middle" fill="#a1a1aa" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="3">TAP TO PLAY • 2:54 HD</text>
+</svg>

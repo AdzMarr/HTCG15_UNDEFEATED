@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#09090d">
+  <title>Undefeated! HTCG15</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-base: #07070a;
+      --surface-1: #111116;
+      --surface-2: #17171f;
+      --surface-glass: rgba(18, 18, 24, 0.84);
+      --red-500: #ef4444;
+      --red-600: #dc2626;
+      --red-700: #b91c1c;
+      --red-glow: rgba(220, 38, 38, 0.34);
+      --gold-400: #facc15;
+      --gold-500: #eab308;
+      --gold-600: #ca8a04;
+      --gold-soft: rgba(250, 204, 21, 0.14);
+      --gold-border: rgba(250, 204, 21, 0.34);
+      --text-primary: #f8fafc;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-display: 'Barlow Condensed', Impact, 'Arial Narrow', system-ui, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background-color: var(--bg-base);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      min-height: 100dvh;
+      line-height: 1.45;
+      overflow-x: hidden;
+      /* Subtle Holytown Colts Red & Black home-kit vertical stripes + stadium floodlight */
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 95% 48% at 50% -4%, rgba(220, 38, 38, 0.42) 0%, rgba(220, 38, 38, 0.08) 42%, transparent 72%),
+        radial-gradient(circle at 85% 18%, rgba(250, 204, 21, 0.12) 0%, transparent 40%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(220, 38, 38, 0.085) 0px,
+          rgba(220, 38, 38, 0.085) 26px,
+          rgba(0, 0, 0, 0) 26px,
+          rgba(0, 0, 0, 0) 52px
+        );
+      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+      padding-bottom: max(2rem, env(safe-area-inset-bottom));
+    }
+
+    /* Full-bleed mobile-first shell; framed stadium card on tablet/desktop */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      padding: max(0.75rem, env(safe-area-inset-top)) 1rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    @media (min-width: 540px) {
+      body {
+        padding: 1.75rem 1rem;
+        align-items: flex-start;
+      }
+      .app-shell {
+        background: rgba(11, 11, 15, 0.88);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--border-subtle);
+        border-radius: 28px;
+        padding: 1.35rem 1.35rem 1.65rem;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(220, 38, 38, 0.16);
+      }
+    }
+
+    /* Broadcast Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(15, 15, 20, 0.78);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .club-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+
+    .crest {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+      mix-blend-mode: lighten;
+      filter: drop-shadow(0 2px 8px rgba(250, 204, 21, 0.3));
+    }
+
+    .club-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+      min-width: 0;
+    }
+
+    .club-name {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .club-sub {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .squad-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(250, 204, 21, 0.16));
+      border: 1px solid var(--gold-border);
+      color: var(--gold-400);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .squad-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-400);
+      box-shadow: 0 0 8px var(--gold-400);
+    }
+
+    /* Hero Spotlight */
+    .hero {
+      text-align: center;
+      padding: 0.35rem 0.25rem 0;
+      position: relative;
+    }
+
+    .player-greeting {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 10vw, 2.85rem);
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-shadow: 0 4px 24px rgba(220, 38, 38, 0.55);
+    }
+
+    .hero-title span {
+      color: var(--gold-400);
+    }
+
+    .hero-subtitle {
+      margin-top: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.03em;
+    }
+
+    /* Floating Player Shield (NO clunky black rectangle!) */
+    .shield-stage {
+      display: none;
+      position: relative;
+      margin: 1rem auto 0.25rem;
+      width: min(232px, 64vw);
+      perspective: 900px;
+      animation: stageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .shield-aura {
+      position: absolute;
+      inset: 14% 8% 6%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.55) 0%, rgba(250, 204, 21, 0.25) 48%, transparent 72%);
+      filter: blur(22px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .player-shield {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: auto;
+      display: block;
+      filter:
+        drop-shadow(0 18px 28px rgba(0, 0, 0, 0.85))
+        drop-shadow(0 0 18px rgba(250, 204, 21, 0.22));
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .player-meta-pill {
+      display: none;
+      margin-top: 0.55rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #e4e4e7;
+      letter-spacing: 0.04em;
+    }
+
+    .player-meta-pill strong {
+      color: var(--gold-400);
+      white-space: nowrap;
+    }
+
+    /* Action Bar (Clear visual hierarchy: Primary Coaches CTA + Secondary Save Card) */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.9rem;
+    }
+
+    .btn-primary {
+      flex: 1 1 180px;
+      min-width: 0;
+      min-height: 48px;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--red-600) 0%, var(--red-700) 100%);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 10px 26px rgba(220, 38, 38, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 0.16s ease, filter 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.07);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-save-card {
+      display: none;
+      min-height: 48px;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: rgba(20, 20, 26, 0.92);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-400);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.82rem;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-save-card:hover {
+      background: var(--gold-soft);
+    }
+
+    .btn-save-card:active {
+      transform: scale(0.97);
+    }
+
+    /* Segmented Broadcast Tab Bar */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.3rem;
+      padding: 0.3rem;
+      border-radius: 16px;
+      background: rgba(12, 12, 17, 0.92);
+      border: 1px solid var(--border-subtle);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+      position: sticky;
+      top: 0.5rem;
+      z-index: 25;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .tab-btn {
+      min-height: 46px;
+      padding: 0.6rem 0.5rem;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tab-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .tab-btn:hover:not(.active) {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--red-600) 0%, #b91c1c 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(220, 38, 38, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .tab-btn:focus-visible,
+    a:focus-visible,
+    button:focus-visible,
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--gold-400);
+      outline-offset: 2px;
+    }
+
+    /* Tab Panels */
+    .panel {
+      display: none;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .panel.active {
+      display: flex;
+      animation: panelFade 0.26s ease both;
+    }
+
+    /* Media Cards (Broadcast Dark Surface, Full Mobile Width) */
+    .media-card {
+      background: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .media-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.85rem 1rem 0.7rem;
+    }
+
+    .media-title-group {
+      min-width: 0;
+      text-align: left;
+    }
+
+    .media-kicker {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+      margin-bottom: 0.12rem;
+    }
+
+    .media-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .media-chip-btn {
+      min-height: 44px;
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-400);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .media-chip-btn:hover {
+      background: rgba(250, 204, 21, 0.24);
+    }
+
+    .media-chip-btn:active {
+      transform: scale(0.97);
+    }
+
+    .video-frame {
+      padding: 0 0.75rem 0.75rem;
+    }
+
+    .video-frame video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Custom Dark Broadcast Audio Player Cards */
+    .audio-card {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .audio-top {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .play-toggle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .play-toggle.gold {
+      background: linear-gradient(135deg, var(--gold-400) 0%, var(--gold-600) 100%);
+      color: #09090b;
+      box-shadow: 0 6px 20px rgba(234, 179, 8, 0.35);
+    }
+
+    .play-toggle.crimson {
+      background: linear-gradient(135deg, var(--red-500) 0%, var(--red-700) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+    }
+
+    .play-toggle:active {
+      transform: scale(0.94);
+    }
+
+    .play-toggle svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .audio-info {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .audio-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .audio-track-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .audio-track-sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 0.1rem;
+    }
+
+    /* Animated Equalizer */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--gold-400);
+      transform-origin: bottom;
+      transform: scaleY(0.28);
+      opacity: 0.45;
+      transition: opacity 0.2s ease;
+    }
+
+    .eq-bars span:nth-child(even) {
+      background: var(--red-500);
+    }
+
+    .audio-card.is-playing .eq-bars span {
+      opacity: 1;
+      animation: eqBounce 0.65s ease-in-out infinite;
+    }
+
+    .audio-card.is-playing .eq-bars span:nth-child(2) { animation-delay: 0.14s; }
+    .audio-card.is-playing .eq-bars span:nth-child(3) { animation-delay: 0.28s; }
+    .audio-card.is-playing .eq-bars span:nth-child(4) { animation-delay: 0.08s; }
+
+    .icon-dl-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-400);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .icon-dl-btn:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+
+    .icon-dl-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Custom Audio Scrubber */
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .time-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      min-width: 34px;
+      text-align: center;
+    }
+
+    .seek-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      background-image: linear-gradient(90deg, var(--red-500), var(--gold-400));
+      background-size: 0% 100%;
+      background-repeat: no-repeat;
+      cursor: pointer;
+    }
+
+    .seek-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--gold-400);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    .seek-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--gold-400);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Gallery Card */
+    .gallery-body {
+      padding: 0 0.85rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .gallery-frame-wrap {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #14141a;
+    }
+
+    .gallery-skeleton {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .gallery-frame-wrap.loaded .gallery-skeleton {
+      opacity: 0;
+    }
+
+    .gallery-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: transparent;
+    }
+
+    .gallery-hint {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .btn-gold-full {
+      min-height: 48px;
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--gold-400) 0%, var(--gold-500) 100%);
+      color: #09090b;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(234, 179, 8, 0.28);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-gold-full:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-gold-full:active {
+      transform: scale(0.98);
+    }
+
+    /* Footer */
+    .footer-note {
+      text-align: center;
+      padding-top: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    @keyframes stageEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Broadcast Top Bar -->
+    <header class="top-bar">
+      <div class="club-brand">
+        <img src="LOGO-02.png?v=2" alt="Holytown Colts Football Club Badge" class="crest">
+        <div class="club-meta">
+          <span class="club-name">Holytown Colts</span>
+          <span class="club-sub">Girls 2015s • Est. 1976</span>
+        </div>
+      </div>
+      <div id="squadBadge" class="squad-pill">
+        <span class="squad-dot" aria-hidden="true"></span>
+        <span id="squadBadgeText">HTCG15</span>
+      </div>
+    </header>
+
+    <!-- Hero & Floating Holographic Player Shield -->
+    <section class="hero" aria-label="Player Trophy Header">
+      <div id="playerGreeting" class="player-greeting"></div>
+      <h1 class="hero-title">Undefeated! <span>HTCG15</span></h1>
+      <p id="heroSubtitle" class="hero-subtitle">Central Under-12s Unbeaten League Champions</p>
+
+      <!-- Floating Shield Card (transparent PNG silhouette, no black border box) -->
+      <div id="playerShieldWrap" class="shield-stage">
+        <div class="shield-aura" aria-hidden="true"></div>
+        <img id="playerShieldImg" class="player-shield" src="" alt="Player Shield Card">
+        <div id="playerMetaPill" class="player-meta-pill"></div>
+      </div>
+
+      <!-- Primary Action Row -->
+      <div class="action-row">
+        <a id="coachesPageLink" href="coaches.html" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Coaches' Messages</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+
+        <a id="playerShieldDownload" href="#" download="HTCG15-Player-Shield.png" class="btn-save-card" aria-label="Save Player Card">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Save Card</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Accessible Segmented Tabs -->
+    <nav class="tabs" role="tablist" aria-label="Trophy Media">
+      <button id="tab-video" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-video" data-tab="video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        <span>Videos</span>
+      </button>
+      <button id="tab-audio" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-audio" data-tab="audio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+        </svg>
+        <span>Audio</span>
+      </button>
+      <button id="tab-gallery" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-gallery" data-tab="gallery">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <span>Gallery</span>
+      </button>
+    </nav>
+
+    <!-- VIDEOS PANEL -->
+    <section id="panel-video" class="panel active" role="tabpanel" aria-labelledby="tab-video">
+      <article class="media-card">
+        <div class="media-card-head">
+          <div class="media-title-group">
+            <div class="media-kicker">Action Montage • HD</div>
+            <h2 class="media-title">Hardwork Beats Talent</h2>
+          </div>
+          <a href="holytown_colts_2015_action_video.mp4?v=2" download="Holytown-Colts-2015-Action-Video.mp4" class="media-chip-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Save MP4</span>
+          </a>
+        </div>
+        <div class="video-frame">
+          <video class="media-player" controls playsinline preload="metadata">
+            <source src="holytown_colts_2015_action_video.mp4?v=2#t=1.000" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-card-head">
+          <div class="media-title-group">
+            <div class="media-kicker">Squad Spotlight • HD</div>
+            <h2 class="media-title">Undefeated Celebration</h2>
+          </div>
+          <a href="holytown_colts_2015_celebration.mp4?v=2" download="Holytown-Colts-2015-Celebration.mp4" class="media-chip-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Save MP4</span>
+          </a>
+        </div>
+        <div class="video-frame">
+          <video class="media-player" controls playsinline preload="metadata">
+            <source src="holytown_colts_2015_celebration.mp4?v=2#t=1.000" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </article>
+    </section>
+
+    <!-- AUDIO PANEL (Custom Dark Broadcast Audio Players) -->
+    <section id="panel-audio" class="panel" role="tabpanel" aria-labelledby="tab-audio">
+      <!-- Track 1 -->
+      <article class="media-card audio-card" data-audio-card>
+        <audio class="media-player" preload="none">
+          <source src="holytown_colts_2015_terrace_enhanced.mp3?v=2" type="audio/mpeg">
+        </audio>
+        <div class="audio-top">
+          <button type="button" class="play-toggle gold" data-play-btn aria-label="Play Terrace Anthem">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          </button>
+          <div class="audio-info">
+            <div class="audio-header-row">
+              <h2 id="audioTitle1" class="audio-track-title">Terrace Anthem (Enhanced)</h2>
+              <div class="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <p class="audio-track-sub">Stadium Terrace Chant Mix • MP3</p>
+          </div>
+          <a href="holytown_colts_2015_terrace_enhanced.mp3?v=2" download="Holytown-Colts-2015-Terrace-Enhanced.mp3" class="icon-dl-btn" aria-label="Download Terrace Anthem MP3" title="Download MP3">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </a>
+        </div>
+        <div class="scrubber-row">
+          <span class="time-label" data-cur-time>0:00</span>
+          <input type="range" class="seek-slider" data-seek min="0" max="100" value="0" step="0.1" aria-label="Seek Terrace Anthem">
+          <span class="time-label" data-dur-time>3:04</span>
+        </div>
+      </article>
+
+      <!-- Track 2 -->
+      <article class="media-card audio-card" data-audio-card>
+        <audio class="media-player" preload="none">
+          <source src="Holytown%20Colts%20Celebration.mp3?v=2" type="audio/mpeg">
+        </audio>
+        <div class="audio-top">
+          <button type="button" class="play-toggle crimson" data-play-btn aria-label="Play Holytown Colts Celebration">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          </button>
+          <div class="audio-info">
+            <div class="audio-header-row">
+              <h2 id="audioTitle2" class="audio-track-title">Holytown Colts Celebration</h2>
+              <div class="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <p class="audio-track-sub">Full Bounce Celebration Anthem • MP3</p>
+          </div>
+          <a href="Holytown%20Colts%20Celebration.mp3?v=2" download="Holytown-Colts-Celebration.mp3" class="icon-dl-btn" aria-label="Download Celebration Audio MP3" title="Download MP3">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </a>
+        </div>
+        <div class="scrubber-row">
+          <span class="time-label" data-cur-time>0:00</span>
+          <input type="range" class="seek-slider" data-seek min="0" max="100" value="0" step="0.1" aria-label="Seek Holytown Colts Celebration">
+          <span class="time-label" data-dur-time>2:54</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- GALLERY PANEL -->
+    <section id="panel-gallery" class="panel" role="tabpanel" aria-labelledby="tab-gallery">
+      <article class="media-card">
+        <div class="media-card-head">
+          <div class="media-title-group">
+            <div class="media-kicker">Photos &amp; Match Clips</div>
+            <h2 class="media-title">HTCG15 2026 Season Gallery</h2>
+          </div>
+        </div>
+        <div class="gallery-body">
+          <div id="galleryFrameWrap" class="gallery-frame-wrap">
+            <div class="gallery-skeleton" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <span>Loading season photos from Google Drive…</span>
+            </div>
+            <iframe
+              id="driveGalleryFrame"
+              class="gallery-frame"
+              data-src="https://drive.google.com/embeddedfolderview?id=1t4ARI--VUpbZGgkQM3V29_Afp6B6BZWT#grid"
+              loading="lazy"
+              title="HTCG15-2026 Season Photo and Video Gallery">
+            </iframe>
+          </div>
+          <p class="gallery-hint">Tap any photo above to preview, or open the full Google Drive folder below for quick downloads.</p>
+          <a
+            href="https://drive.google.com/drive/folders/1t4ARI--VUpbZGgkQM3V29_Afp6B6BZWT?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-gold-full">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>Open Season Gallery in Drive</span>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer-note">Holytown Colts Est. 1976 • Red &amp; Black • Unbeaten</footer>
+  </main>
+
+  <script>
+    const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>';
+    const PAUSE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+
+    // Exact repo filenames + squad metadata for #1–#14
+    const squadData = {
+      "1":  { file: "PLAYER SHIELD AW_GRACE.png",     role: "Goalkeeper",              nick: "Dafty" },
+      "2":  { file: "PLAYER SHIELD AW_ORLA.png",      role: "Attacker",                nick: "Duracell" },
+      "3":  { file: "PLAYER SHIELD AW_LILY.png",      role: "Vice Captain • Defender", nick: "Miss Consistent" },
+      "4":  { file: "PLAYER SHIELD AW_LIBBY.png",     role: "Defender",                nick: "Stable Defence" },
+      "5":  { file: "PLAYER SHIELD AW_TEIGHLOR.png",  role: "Defender",                nick: "Turbo" },
+      "6":  { file: "PLAYER SHIELD AW_ANNABELLE.png", role: "Midfielder",              nick: "Midfield Muscler" },
+      "7":  { file: "PLAYER SHIELD AW_OLIVIA D.png",  role: "Captain • Midfielder",    nick: "El Capitan" },
+      "8":  { file: "PLAYER SHIELD AW_EMMA.png",      role: "Attacker",                nick: "Accident Prone" },
+      "9":  { file: "PLAYER SHIELD AW_MARIA.png",     role: "Attacker",                nick: "Minty" },
+      "10": { file: "PLAYER SHIELD AW_SKYELAH.png",   role: "Attacker",                nick: "Teeny Weeny" },
+      "11": { file: "PLAYER SHIELD AW_PORSCHE.png",   role: "Midfielder",              nick: "Superstar" },
+      "12": { file: "PLAYER SHIELD AW_ARYA.png",      role: "Midfielder",              nick: "Utility Girl" },
+      "13": { file: "PLAYER SHIELD AW_OLIVIA R.png",  role: "Midfielder",              nick: "The Dancer" },
+      "14": { file: "PLAYER SHIELD AW_LACI.png",      role: "Midfielder",              nick: "Blade Runner" }
+    };
+
+    // 1. Personalize page from ?name= and ?num=
+    (function personalizePlayer() {
+      const params = new URLSearchParams(window.location.search);
+      const name = (params.get('name') || '').trim();
+      const num = (params.get('num') || '').trim().replace(/^#/, '');
+
+      const badgeText = document.getElementById('squadBadgeText');
+      const greetingEl = document.getElementById('playerGreeting');
+      const audioTitle1El = document.getElementById('audioTitle1');
+      const shieldWrap = document.getElementById('playerShieldWrap');
+      const shieldImg = document.getElementById('playerShieldImg');
+      const metaPill = document.getElementById('playerMetaPill');
+      const shieldDownload = document.getElementById('playerShieldDownload');
+      const coachesLink = document.getElementById('coachesPageLink');
+
+      if (window.location.search) {
+        coachesLink.href = 'coaches.html' + window.location.search;
+      }
+
+      if (num) {
+        badgeText.textContent = `SQUAD #${num}`;
+        const player = squadData[num];
+
+        if (player) {
+          const fileUrl = encodeURI(player.file) + '?v=2';
+          const safeName = name ? name.replace(/[^a-zA-Z0-9_-]/g, '-') : '';
+
+          shieldImg.src = fileUrl;
+          shieldImg.alt = name ? `${name} (#${num}) Player Shield` : `Squad #${num} Player Shield`;
+
+          shieldDownload.href = fileUrl;
+          shieldDownload.download = safeName
+            ? `HTCG15-${num}-${safeName}-Shield.png`
+            : `HTCG15-${num}-Shield.png`;
+
+          metaPill.innerHTML = `${player.role} &bull; <strong>"${player.nick}"</strong>`;
+          metaPill.style.display = 'block';
+          shieldWrap.style.display = 'block';
+          shieldDownload.style.display = 'inline-flex';
+        }
+      }
+
+      if (name) {
+        greetingEl.textContent = `Champion's Edition — ${name}`;
+        greetingEl.style.display = 'block';
+        document.title = `${name} — Undefeated! HTCG15`;
+        audioTitle1El.textContent = `Terrace Anthem — ${name}'s Edition`;
+      }
+    })();
+
+    // 2. Subtle 3D tilt effect on the floating shield (respects reduced motion)
+    (function initShieldTilt() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const stage = document.getElementById('playerShieldWrap');
+      const img = document.getElementById('playerShieldImg');
+      if (!stage || !img) return;
+
+      stage.addEventListener('pointermove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        img.style.transform = `rotateY(${(x * 12).toFixed(2)}deg) rotateX(${(-y * 10).toFixed(2)}deg) scale(1.02)`;
+      });
+      stage.addEventListener('pointerleave', () => {
+        img.style.transform = '';
+      });
+    })();
+
+    // 3. Exclusive media playback across all videos & audio players
+    const allMedia = Array.from(document.querySelectorAll('.media-player'));
+
+    function pauseOthers(activeEl) {
+      allMedia.forEach((el) => {
+        if (el !== activeEl && !el.paused) {
+          el.pause();
+        }
+      });
+    }
+
+    allMedia.forEach((el) => {
+      el.addEventListener('play', () => pauseOthers(el));
+    });
+
+    // 4. Custom Dark Broadcast Audio Players
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function updateSliderFill(slider) {
+      const max = parseFloat(slider.max) || 100;
+      const pct = max > 0 ? (parseFloat(slider.value) / max) * 100 : 0;
+      slider.style.backgroundSize = `${Math.min(100, Math.max(0, pct))}% 100%`;
+    }
+
+    document.querySelectorAll('[data-audio-card]').forEach((card) => {
+      const audio = card.querySelector('audio');
+      const playBtn = card.querySelector('[data-play-btn]');
+      const seek = card.querySelector('[data-seek]');
+      const curEl = card.querySelector('[data-cur-time]');
+      const durEl = card.querySelector('[data-dur-time]');
+      let isSeeking = false;
+
+      const syncPlayUI = () => {
+        const playing = !audio.paused && !audio.ended;
+        card.classList.toggle('is-playing', playing);
+        playBtn.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
+        playBtn.setAttribute('aria-label', playing ? 'Pause track' : 'Play track');
+      };
+
+      playBtn.addEventListener('click', () => {
+        if (audio.paused) {
+          pauseOthers(audio);
+          audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
+      });
+
+      audio.addEventListener('loadedmetadata', () => {
+        if (Number.isFinite(audio.duration)) {
+          seek.max = audio.duration;
+          durEl.textContent = formatTime(audio.duration);
+        }
+      });
+
+      audio.addEventListener('timeupdate', () => {
+        if (isSeeking) return;
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          seek.max = audio.duration;
+          seek.value = audio.currentTime;
+          updateSliderFill(seek);
+        }
+        curEl.textContent = formatTime(audio.currentTime);
+      });
+
+      audio.addEventListener('play', syncPlayUI);
+      audio.addEventListener('pause', syncPlayUI);
+      audio.addEventListener('ended', () => {
+        syncPlayUI();
+        seek.value = 0;
+        updateSliderFill(seek);
+        curEl.textContent = '0:00';
+      });
+
+      seek.addEventListener('pointerdown', () => { isSeeking = true; });
+      seek.addEventListener('input', () => {
+        updateSliderFill(seek);
+        curEl.textContent = formatTime(parseFloat(seek.value));
+      });
+      seek.addEventListener('change', () => {
+        if (audio.readyState === 0) audio.load();
+        audio.currentTime = parseFloat(seek.value);
+        isSeeking = false;
+      });
+      seek.addEventListener('pointerup', () => { isSeeking = false; });
+    });
+
+    // 5. Accessible Tab Switcher (lazy-loads Drive iframe + audio metadata on first open)
+    const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+    const panels = Array.from(document.querySelectorAll('.panel'));
+    const galleryFrame = document.getElementById('driveGalleryFrame');
+    const galleryWrap = document.getElementById('galleryFrameWrap');
+
+    if (galleryFrame) {
+      galleryFrame.addEventListener('load', () => {
+        galleryWrap.classList.add('loaded');
+      });
+    }
+
+    function activateTab(tabName) {
+      pauseOthers(null);
+
+      tabBtns.forEach((btn) => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.tabIndex = isActive ? 0 : -1;
+      });
+
+      panels.forEach((panel) => {
+        panel.classList.toggle('active', panel.id === 'panel-' + tabName);
+      });
+
+      // Defer iframe load until Gallery tab is tapped
+      if (tabName === 'gallery' && galleryFrame && !galleryFrame.src && galleryFrame.dataset.src) {
+        galleryFrame.src = galleryFrame.dataset.src;
+      }
+
+      // Prime audio durations once Audio tab opens (avoids parallel initial range bursts)
+      if (tabName === 'audio') {
+        document.querySelectorAll('#panel-audio audio').forEach((a) => {
+          if (a.preload === 'none') a.preload = 'metadata';
+        });
+      }
+    }
+
+    tabBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const next = tabBtns[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabBtns.length) % tabBtns.length];
+          next.focus();
+          activateTab(next.dataset.tab);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

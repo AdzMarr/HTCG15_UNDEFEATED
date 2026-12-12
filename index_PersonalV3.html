@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undefeated! HTCG15</title>
+  <style>
+    :root {
+      --bg-dark: #09090b;
+      --card-bg: #141417;
+      --red-primary: #dc2626;
+      --red-glow: rgba(220, 38, 38, 0.25);
+      --gold: #eab308;
+      --gold-light: #fde047;
+      --text-main: #f8fafc;
+      --text-muted: #a1a1aa;
+      --border-subtle: rgba(234, 179, 8, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at top, #2a0808 0%, var(--bg-dark) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.5rem 1.25rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8), 0 0 25px var(--red-glow);
+      text-align: center;
+    }
+
+    /* Club Crest (LOGO-02.png) */
+    .crest {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      margin: 0 auto 0.65rem;
+      display: block;
+      mix-blend-mode: lighten;
+      filter: drop-shadow(0 4px 12px rgba(234, 179, 8, 0.25));
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      background: rgba(234, 179, 8, 0.1);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    /* Personalized Player Greeting */
+    .player-greeting {
+      display: none;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 0.25rem;
+      letter-spacing: 0.01em;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 10px rgba(220, 38, 38, 0.5);
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    /* Dynamic Player Shield Card */
+    .player-shield-wrap {
+      display: none;
+      margin: 0 auto 1.25rem;
+      max-width: 220px;
+      background: #000;
+      border-radius: 14px;
+      padding: 0.35rem;
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75), 0 0 18px rgba(234, 179, 8, 0.15);
+      animation: fadeIn 0.35s ease;
+    }
+
+    .player-shield {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    /* Compact Download Button for Player Card */
+    .shield-download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      width: 100%;
+      margin-top: 0.4rem;
+      padding: 0.5rem 0.65rem;
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .shield-download-btn:active {
+      background: rgba(234, 179, 8, 0.25);
+      transform: scale(0.98);
+    }
+
+    /* Switchable Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      background: #09090b;
+      padding: 0.35rem;
+      border-radius: 12px;
+      border: 1px solid #27272a;
+      margin-bottom: 1.25rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 0.65rem 0.5rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--red-primary);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(220, 38, 38, 0.45);
+    }
+
+    .panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Media Item Cards (1 & 2) */
+    .media-item {
+      background: #0d0d10;
+      border: 1px solid #27272a;
+      border-radius: 14px;
+      padding: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .media-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .media-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 10px;
+      background: #000;
+      border: 1px solid #27272a;
+      max-height: 50vh;
+      display: block;
+    }
+
+    audio {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      margin-top: 0.75rem;
+      padding: 0.78rem 1rem;
+      background: linear-gradient(135deg, #ca8a04 0%, #eab308 100%);
+      color: #09090b;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(234, 179, 8, 0.25);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .download-btn:active {
+      transform: scale(0.98);
+      filter: brightness(0.95);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <!-- Holytown Colts Club Badge -->
+    <img src="LOGO-02.png?v=2" alt="Holytown Colts Football Club Badge" class="crest">
+
+    <div id="squadBadge" class="badge">HTCG15</div>
+    <div id="playerGreeting" class="player-greeting"></div>
+    <h1>Undefeated! <span>HTCG15</span></h1>
+
+    <!-- Player FUT-Style Shield + Download Button (loads automatically from ?num=) -->
+    <div id="playerShieldWrap" class="player-shield-wrap">
+      <img id="playerShieldImg" class="player-shield" src="" alt="Player Shield Card">
+      <a id="playerShieldDownload" href="#" download="HTCG15-Player-Shield.png" class="shield-download-btn">
+        ⬇ Save Player Card
+      </a>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="switchTab('video', this)">🎬 Videos (2)</button>
+      <button class="tab-btn" onclick="switchTab('audio', this)">🎵 Audio Tracks (2)</button>
+    </div>
+
+    <!-- Video Panel (2 Videos) -->
+    <section id="panel-video" class="panel active">
+      <!-- Video 1 -->
+      <div class="media-item">
+        <div class="media-label">🎬 Video 1 — Undefeated! HTCG15</div>
+        <video class="media-player" controls playsinline preload="metadata" poster="poster.png?v=2">
+          <source src="video.mp4?v=2" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <a href="video.mp4?v=2" download="Undefeated-HTCG15-Video-1.mp4" class="download-btn">
+          ⬇ Download Video 1 (MP4)
+        </a>
+      </div>
+
+      <!-- Video 2 -->
+      <div class="media-item">
+        <div class="media-label">🎬 Video 2 — Bonus Clip</div>
+        <video class="media-player" controls playsinline preload="metadata" poster="poster2.png?v=2">
+          <source src="video2.mp4?v=2" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <a href="video2.mp4?v=2" download="Undefeated-HTCG15-Video-2.mp4" class="download-btn">
+          ⬇ Download Video 2 (MP4)
+        </a>
+      </div>
+    </section>
+
+    <!-- Audio Panel (2 Audio Files) -->
+    <section id="panel-audio" class="panel">
+      <!-- Audio 1 -->
+      <div class="media-item">
+        <div id="audioTitle1" class="media-label">🎵 Track 1 — Undefeated! HTCG15</div>
+        <audio class="media-player" controls preload="metadata">
+          <source src="Holytown_Colts_2015_Terrace.mp3?v=2" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+        <a href="audio.mp3?v=2" download="Holytown_Colts_2015_Terrace.mp3" class="download-btn">
+          ⬇ Download Track 1 (MP3)
+        </a>
+      </div>
+
+      <!-- Audio 2 -->
+      <div class="media-item">
+        <div id="audioTitle2" class="media-label">🎵 Track 2 — Bonus Audio</div>
+        <audio class="media-player" controls preload="metadata">
+          <source src="audio2.mp3?v=2" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+        <a href="Undefeated-HTCG15.mp3?v=2" download="Undefeated-HTCG15.mp3" class="download-btn">
+          ⬇ Download Track 2 (MP3)
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Map each squad number (1–14) to its exact .png shield filename in the repo
+    const playerShields = {
+      "1":  "PLAYER SHIELD AW_GRACE.png",
+      "2":  "PLAYER SHIELD AW_ORLA.png",
+      "3":  "PLAYER SHIELD AW_LILY.png",
+      "4":  "PLAYER SHIELD AW_LIBBY.png",
+      "5":  "PLAYER SHIELD AW_TEIGHLOR.png",
+      "6":  "PLAYER SHIELD AW_ANNABELLE.png",
+      "7":  "PLAYER SHIELD AW_OLIVIA D.png",
+      "8":  "PLAYER SHIELD AW_EMMA.png",
+      "9":  "PLAYER SHIELD AW_MARIA.png",
+      "10": "PLAYER SHIELD AW_SKYELAH.png",
+      "11": "PLAYER SHIELD AW_PORSCHE.png",
+      "12": "PLAYER SHIELD AW_ARYA.png",
+      "13": "PLAYER SHIELD AW_OLIVIA R_OLIVIA R.png",
+      "14": "PLAYER SHIELD AW_LACI.png"
+    };
+
+    (function personalizePlayer() {
+      const params = new URLSearchParams(window.location.search);
+      const rawName = params.get('name');
+      const rawNum = params.get('num');
+
+      const name = rawName ? rawName.trim() : '';
+      const num = rawNum ? rawNum.trim().replace(/^#/, '') : '';
+
+      const badgeEl = document.getElementById('squadBadge');
+      const greetingEl = document.getElementById('playerGreeting');
+      const audioTitle1El = document.getElementById('audioTitle1');
+      const shieldWrap = document.getElementById('playerShieldWrap');
+      const shieldImg = document.getElementById('playerShieldImg');
+      const shieldDownload = document.getElementById('playerShieldDownload');
+
+      if (num) {
+        badgeEl.textContent = `HTCG15 • SQUAD #${num}`;
+
+        if (playerShields[num]) {
+          const fileUrl = encodeURI(playerShields[num]) + "?v=2";
+          const safeName = name ? name.replace(/[^a-zA-Z0-9_-]/g, '-') : '';
+
+          shieldImg.src = fileUrl;
+          shieldImg.alt = name ? `${name} (#${num}) Player Shield` : `Squad #${num} Player Shield`;
+
+          shieldDownload.href = fileUrl;
+          shieldDownload.download = safeName
+            ? `HTCG15-${num}-${safeName}-Shield.png`
+            : `HTCG15-${num}-Shield.png`;
+
+          shieldWrap.style.display = 'block';
+        }
+      }
+
+      if (name) {
+        greetingEl.textContent = `Champion's Edition — ${name}`;
+        greetingEl.style.display = 'block';
+        document.title = `${name} — Undefeated! HTCG15`;
+        audioTitle1El.textContent = `🎵 Track 1 — ${name}'s Anthem`;
+      }
+    })();
+
+    // Auto-pause any other playing video/audio when switching tabs or starting another track
+    const allPlayers = document.querySelectorAll('.media-player');
+    allPlayers.forEach(player => {
+      player.addEventListener('play', () => {
+        allPlayers.forEach(other => {
+          if (other !== player && !other.paused) {
+            other.pause();
+          }
+        });
+      });
+    });
+
+    function switchTab(type, btn) {
+      allPlayers.forEach(player => {
+        if (!player.paused) player.pause();
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + type).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

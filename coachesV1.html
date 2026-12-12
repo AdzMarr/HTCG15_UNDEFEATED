@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#09090d">
+  <title>Coaches' Corner — Undefeated! HTCG15</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-base: #07070a;
+      --surface-1: #111116;
+      --surface-glass: rgba(18, 18, 24, 0.86);
+      --red-500: #ef4444;
+      --red-600: #dc2626;
+      --red-700: #b91c1c;
+      --gold-300: #fde047;
+      --gold-400: #facc15;
+      --gold-500: #eab308;
+      --gold-600: #ca8a04;
+      --gold-soft: rgba(250, 204, 21, 0.13);
+      --gold-border: rgba(250, 204, 21, 0.36);
+      --text-primary: #f8fafc;
+      --text-body: #e4e4e7;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-display: 'Barlow Condensed', Impact, 'Arial Narrow', system-ui, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background-color: var(--bg-base);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      min-height: 100dvh;
+      line-height: 1.5;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 95% 48% at 50% -4%, rgba(220, 38, 38, 0.42) 0%, rgba(220, 38, 38, 0.08) 42%, transparent 72%),
+        radial-gradient(circle at 85% 18%, rgba(250, 204, 21, 0.12) 0%, transparent 40%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(220, 38, 38, 0.085) 0px,
+          rgba(220, 38, 38, 0.085) 26px,
+          rgba(0, 0, 0, 0) 26px,
+          rgba(0, 0, 0, 0) 52px
+        );
+      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+      padding-bottom: max(2rem, env(safe-area-inset-bottom));
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 520px;
+      padding: max(0.75rem, env(safe-area-inset-top)) 1rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    @media (min-width: 580px) {
+      body {
+        padding: 1.75rem 1rem;
+        align-items: flex-start;
+      }
+      .app-shell {
+        background: rgba(11, 11, 15, 0.88);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--border-subtle);
+        border-radius: 28px;
+        padding: 1.35rem 1.35rem 1.75rem;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(220, 38, 38, 0.16);
+      }
+    }
+
+    /* Broadcast Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.35rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(15, 15, 20, 0.82);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .back-pill {
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .back-pill:hover,
+    .back-pill:active {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--gold-400);
+    }
+
+    .crest-center {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: lighten;
+      filter: drop-shadow(0 2px 8px rgba(250, 204, 21, 0.3));
+      flex-shrink: 0;
+    }
+
+    .squad-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 36px;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(250, 204, 21, 0.16));
+      border: 1px solid var(--gold-border);
+      color: var(--gold-400);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .squad-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-400);
+      box-shadow: 0 0 8px var(--gold-400);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 0.3rem 0.25rem 0;
+    }
+
+    .player-greeting {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 9.5vw, 2.75rem);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-shadow: 0 4px 24px rgba(220, 38, 38, 0.55);
+    }
+
+    .hero-title span {
+      color: var(--gold-400);
+    }
+
+    .hero-subtitle {
+      margin-top: 0.38rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Personal Shoutout Jump Banner (auto-shown when ?num=1..14) */
+    .personal-jump-btn {
+      display: none;
+      width: 100%;
+      min-height: 46px;
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.18), rgba(220, 38, 38, 0.16));
+      border: 1px solid var(--gold-400);
+      color: #fef08a;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.15);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .personal-jump-btn:hover {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.28), rgba(220, 38, 38, 0.22));
+    }
+
+    .personal-jump-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Sticky 4-Coach Segmented Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.28rem;
+      padding: 0.3rem;
+      border-radius: 16px;
+      background: rgba(12, 12, 17, 0.94);
+      border: 1px solid var(--border-subtle);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+      position: sticky;
+      top: 0.5rem;
+      z-index: 25;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .tab-btn {
+      min-height: 46px;
+      padding: 0.55rem 0.25rem;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tab-btn:hover:not(.active) {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--red-600) 0%, var(--red-700) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(220, 38, 38, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .tab-btn:focus-visible,
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--gold-400);
+      outline-offset: 2px;
+    }
+
+    /* Panels */
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: panelFade 0.26s ease both;
+    }
+
+    /* Coach Editorial Card */
+    .coach-card {
+      background: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.1rem;
+      text-align: left;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .coach-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding-bottom: 0.95rem;
+      margin-bottom: 1.05rem;
+      border-bottom: 1px solid rgba(250, 204, 21, 0.22);
+    }
+
+    .coach-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--red-600) 0%, #7f1d1d 100%);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-300);
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
+    }
+
+    .coach-name {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .coach-role {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-400);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.15rem;
+    }
+
+    .coach-message p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--text-body);
+      margin-bottom: 0.95rem;
+    }
+
+    .coach-message p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Elevated Broadcast Quote Card for Short Messages (John & David) */
+    .quote-stage {
+      position: relative;
+      padding: 1.4rem 1.1rem 1.3rem;
+      border-radius: var(--radius-md);
+      background:
+        radial-gradient(circle at top right, rgba(250, 204, 21, 0.12), transparent 55%),
+        linear-gradient(160deg, rgba(220, 38, 38, 0.14) 0%, rgba(12, 12, 16, 0.85) 100%);
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      text-align: center;
+    }
+
+    .quote-mark {
+      font-family: Georgia, serif;
+      font-size: 3rem;
+      line-height: 0.7;
+      color: var(--gold-400);
+      opacity: 0.65;
+      margin-bottom: 0.45rem;
+      user-select: none;
+    }
+
+    .quote-stage p {
+      font-size: 1.14rem;
+      font-weight: 700;
+      line-height: 1.58;
+      color: var(--text-primary);
+      margin-bottom: 0;
+    }
+
+    /* Individual Player Shoutout Cards inside Adam's Letter */
+    .squad-notes-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 1.35rem 0 0.85rem;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+    }
+
+    .squad-notes-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.35), transparent);
+    }
+
+    .player-note {
+      padding: 1rem 0.95rem;
+      margin: 0.75rem 0;
+      border-radius: var(--radius-md);
+      background: rgba(10, 10, 14, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid rgba(220, 38, 38, 0.75);
+      scroll-margin-top: 4.5rem;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .player-note-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .player-num-chip {
+      min-width: 30px;
+      height: 26px;
+      padding: 0 0.4rem;
+      border-radius: 7px;
+      background: rgba(220, 38, 38, 0.22);
+      border: 1px solid rgba(220, 38, 38, 0.55);
+      color: var(--gold-300);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .player-note-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--gold-300);
+      line-height: 1.25;
+    }
+
+    .player-note p {
+      font-size: 0.93rem;
+      line-height: 1.68;
+      color: var(--text-body);
+      margin-bottom: 0;
+    }
+
+    /* Highlighted Active Player Message */
+    .player-note.highlighted-player {
+      background:
+        radial-gradient(circle at top right, rgba(250, 204, 21, 0.16), transparent 60%),
+        rgba(250, 204, 21, 0.09);
+      border: 1.5px solid var(--gold-400);
+      border-left: 4px solid var(--gold-400);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.18);
+      padding: 1.1rem 1rem;
+      margin: 1rem 0;
+    }
+
+    .player-note.highlighted-player::before {
+      content: "★ YOUR PERSONAL MESSAGE";
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.11em;
+      color: #09090b;
+      background: var(--gold-400);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .player-note.highlighted-player .player-num-chip {
+      background: var(--gold-400);
+      border-color: var(--gold-400);
+      color: #09090b;
+    }
+
+    .player-note.highlighted-player .player-note-title {
+      font-size: 1.08rem;
+      color: #fef08a;
+    }
+
+    .player-note.highlighted-player p {
+      font-size: 1rem;
+      line-height: 1.72;
+      color: #fefce8;
+    }
+
+    .section-divider {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.35), transparent);
+      margin: 1.25rem 0;
+    }
+
+    .coach-signoff {
+      margin-top: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-400);
+      font-size: 0.98rem;
+    }
+
+    /* Bottom Return CTA */
+    .bottom-return-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      min-height: 48px;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--gold-400) 0%, var(--gold-500) 100%);
+      color: #09090b;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(234, 179, 8, 0.28);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .bottom-return-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .bottom-return-btn:active {
+      transform: scale(0.98);
+    }
+
+    .footer-note {
+      text-align: center;
+      padding-top: 0.2rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Broadcast Top Bar -->
+    <header class="top-bar">
+      <a id="topBackLink" href="index.html" class="back-pill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+        </svg>
+        <span>Media Hub</span>
+      </a>
+      <img src="LOGO-02.png?v=2" alt="Holytown Colts Football Club Badge" class="crest-center">
+      <div id="squadBadge" class="squad-pill">
+        <span class="squad-dot" aria-hidden="true"></span>
+        <span id="squadBadgeText">HTCG15</span>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" aria-label="Coaches' Corner Header">
+      <div id="playerGreeting" class="player-greeting"></div>
+      <h1 class="hero-title">Coaches' <span>Corner</span></h1>
+      <p class="hero-subtitle">End of Season Messages — Tap a coach below</p>
+
+      <button id="personalJumpBtn" type="button" class="personal-jump-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+        <span id="personalJumpText">Jump to Your Personal Message</span>
+      </button>
+    </section>
+
+    <!-- 4-Coach Accessible Segmented Tabs -->
+    <nav class="tabs" role="tablist" aria-label="Coaches">
+      <button id="tab-john" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-john" data-coach="john">John</button>
+      <button id="tab-david" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-david" data-coach="david">David</button>
+      <button id="tab-leigh" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-leigh" data-coach="leigh">Leigh</button>
+      <button id="tab-adam" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-adam" data-coach="adam">Adam</button>
+    </nav>
+
+    <!-- Coach 1: John Frame -->
+    <section id="panel-john" class="panel active" role="tabpanel" aria-labelledby="tab-john">
+      <article class="coach-card">
+        <div class="coach-header">
+          <div class="coach-avatar" aria-hidden="true">JF</div>
+          <div>
+            <h2 class="coach-name">John Frame</h2>
+            <div class="coach-role">Coach • HTCG15</div>
+          </div>
+        </div>
+        <div class="quote-stage">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <p>“Believe in yourself!”</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Coach 2: David Devine -->
+    <section id="panel-david" class="panel" role="tabpanel" aria-labelledby="tab-david">
+      <article class="coach-card">
+        <div class="coach-header">
+          <div class="coach-avatar" aria-hidden="true">DD</div>
+          <div>
+            <h2 class="coach-name">David Devine</h2>
+            <div class="coach-role">Coach • HTCG15</div>
+          </div>
+        </div>
+        <div class="quote-stage">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <p>“What a season Girls. You have surpassed my expectations by far. I am super proud of you all and love being part of this team.”</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Coach 3: Leigh MacAlpine -->
+    <section id="panel-leigh" class="panel" role="tabpanel" aria-labelledby="tab-leigh">
+      <article class="coach-card">
+        <div class="coach-header">
+          <div class="coach-avatar" aria-hidden="true">LM</div>
+          <div>
+            <h2 class="coach-name">Leigh MacAlpine</h2>
+            <div class="coach-role">Coach • HTCG15</div>
+          </div>
+        </div>
+        <div class="coach-message">
+          <p>Well done, girls!</p>
+          <p>I honestly couldn’t be prouder of every single one of you. Your development this year has been nothing short of unbelievable, and seeing how far you’ve all come has been so special.</p>
+          <p>It’s not just the progress you’ve made on the pitch that makes me proud, it’s everything else too. The teamwork, the determination, the hard work, the support you show one another and, most importantly, the friendships you’ve built along the way. That’s what makes this group so special.</p>
+          <p>I feel incredibly lucky to now be a part of your journey. To be able to watch you grow, support you, celebrate your successes and hopefully help you create some amazing memories along the way is something I’m truly grateful for.</p>
+          <p>Never underestimate how special you all are or how much you have achieved together. You are an amazing bunch of girls, and I hope you always remember how far you’ve come and how much potential you have.</p>
+          <p>I’m already so excited to see what next season brings. If this year is anything to go by, the future is very bright!</p>
+          <p>Keep believing in yourselves, keep supporting each other and, most importantly, keep enjoying every minute of it.</p>
+          <p>So proud of you all.</p>
+          <p class="coach-signoff">Leigh x</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Coach 4: Adam Marr -->
+    <section id="panel-adam" class="panel" role="tabpanel" aria-labelledby="tab-adam">
+      <article class="coach-card">
+        <div class="coach-header">
+          <div class="coach-avatar" aria-hidden="true">AM</div>
+          <div>
+            <h2 class="coach-name">Adam Marr</h2>
+            <div class="coach-role">Coach • HTCG15</div>
+          </div>
+        </div>
+
+        <div class="coach-message">
+          <p>Girls, it has been an absolutely incredible season for every single one of you. When we started the year at 7v7s and moved up to 9v9s in the summer, the other coaches and I thought this would be a year just for finding our feet — getting used to the new rules, bigger pitch, longer games, and bigger, stronger teams. We figured we would just try to hold our own and learn as we went.</p>
+          <p>Well, what an unbelievable transformation! You took to it so naturally. At the start, we looked at certain teams as the standard to aim for — and you didn't just reach it, you smashed right through it. You ARE now the team everyone else is chasing. Teams that used to beat us heavily — you haven't just closed that gap, you've blown right past them. Not by luck, either, but by playing brilliant football: passing, linking up, strong tackling, and most of all, playing together as a proper TEAM. Supporting and encouraging each other, picking your teammates up when they're down, and bringing out the very best in one another. It has been an absolute joy to watch and be a part of.</p>
+
+          <div class="squad-notes-heading">Player Shoutouts</div>
+
+          <div class="player-note" data-player-num="1">
+            <div class="player-note-head">
+              <span class="player-num-chip">#1</span>
+              <h3 class="player-note-title">Grace — Goalkeeper</h3>
+            </div>
+            <p>They say goalkeepers have to be a bit crazy, and you definitely tick that box! Your bright, bubbly personality keeps the team's spirits up on and off the pitch. You've been brilliant to work with — you listen well and put the effort into every single session. You've had an incredible season. Even in games where you've barely had anything to do, you've stayed switched on, ready to pull off a big save or rush out at the striker — even taking a sore one for the team! Keep working hard, keep bringing the team together, and keep being you.</p>
+          </div>
+
+          <div class="player-note" data-player-num="2">
+            <div class="player-note-head">
+              <span class="player-num-chip">#2</span>
+              <h3 class="player-note-title">Orla — Attacker</h3>
+            </div>
+            <p>I have never known anyone with so much energy — I get exhausted just watching you! You've had a brilliant season and worked so hard on that pressing role. Using your speed, stamina, and strong tackling, you've played a huge part in our goals by chasing every single ball and turning it into a chance for the team. And you're brilliant wherever you're put — always happy to play any position to do your bit for the girls. Keep working hard, and keep being full of mischief, because every great team needs that character!</p>
+          </div>
+
+          <div class="player-note" data-player-num="3">
+            <div class="player-note-head">
+              <span class="player-num-chip">#3</span>
+              <h3 class="player-note-title">Lily — Defender</h3>
+            </div>
+            <p>“Miss Consistent” is what I've named you, because everything you do is always your very best. Even on the rare occasion something doesn't go to plan, you stay calm, fix it straight away, and carry on. You bring total calmness and confidence to the whole back line, the keeper, and the midfield — everyone knows they can count on you and that you've got it covered. You don't even need to be the loudest voice on the pitch, because your strong, commanding defending speaks for itself, turning defence straight into attack. Keep working hard, keep pushing yourself out of your comfort zone, and keep choosing training and matches over watching The Rangers with your Mum!</p>
+          </div>
+
+          <div class="player-note" data-player-num="4">
+            <div class="player-note-head">
+              <span class="player-num-chip">#4</span>
+              <h3 class="player-note-title">Libby — Defender / Midfield</h3>
+            </div>
+            <p>Libby, it has been brilliant watching you as a dad from the sidelines and coaching you on the pitch. You've been so exciting to watch, always giving 100% wherever you're asked to play — using your strength and tough tackling to break up attacks, drive the ball forward, and battle to score from corners. You've made a massive impact for our team, and definitely left a mark on the opposition — including the team who nicknamed you “Little Miss Angry” because you're so fierce and determined! I know your football chapter is pausing for now; the door is never closed, and teammates are friends for life.</p>
+          </div>
+
+          <div class="player-note" data-player-num="5">
+            <div class="player-note-head">
+              <span class="player-num-chip">#5</span>
+              <h3 class="player-note-title">Teighlor — Defender</h3>
+            </div>
+            <p>What a season you have had! You've built a brilliant partnership with Lily at the back, and there is so much in your game to be proud of as you've kept getting better and better. You show huge determination to win the ball, never letting an attacker beat you, and great power to drive and dribble back up the pitch. In the second half of the season, you even started adding goals by putting everything the coaches worked on for corners and routines straight into match day. Keep putting in that effort, keep working for your teammates, and aim even higher next season!</p>
+          </div>
+
+          <div class="player-note" data-player-num="6">
+            <div class="player-note-head">
+              <span class="player-num-chip">#6</span>
+              <h3 class="player-note-title">Annabelle — Midfield</h3>
+            </div>
+            <p>Annabelle, it has been an absolute pleasure to work with you and watch you get better week after week. In my opinion, you are one of the hardest-working girls in the entire squad. Your effort is unbelievable, and that hard work is the exact reason your football and your confidence have grown so much. You never give up — you just keep trying and trying, and look at you now! Think how far you've come since you first started playing: now you're the Midfield Muscler, protecting the ball brilliantly and laying off great passes to your teammates up front. You always play with a smile and are such a great teammate to have around — that's why everyone thinks so fondly of you. Keep that never-give-up attitude, keep working hard, and keep having fun!</p>
+          </div>
+
+          <div class="player-note" data-player-num="7">
+            <div class="player-note-head">
+              <span class="player-num-chip">#7</span>
+              <h3 class="player-note-title">Olivia D — Midfield (El Capitan)</h3>
+            </div>
+            <p>Are you sure you're meant to be playing Under 12s, weren't actually 42 on your last birthday? Olivia, you have been a joy to work with, and there is nobody more deserving of that Captain's armband. It doesn't just go on anyone — it belongs on you. Your effort and enthusiasm are brilliant. You encourage your teammates, lead by example on and off the pitch, ask questions, and always want to improve. You never let your head drop, and that attitude lifts the whole team. It's been amazing watching your link-up play click, especially with your goalscoring run and huge winning goals to finish the season. Keep pushing forward, keep showing others how to be a leader, keep smiling — and go easy on the Sherry!</p>
+          </div>
+
+          <div class="player-note" data-player-num="8">
+            <div class="player-note-head">
+              <span class="player-num-chip">#8</span>
+              <h3 class="player-note-title">Emma — Midfield / Attack</h3>
+            </div>
+            <p>Emma, I always looked forward to training and match days just to hear what crazy new injury you'd picked up that week! You've had a great season with goals and assists, working defenders so hard to create chances for the team. You have real talent, and I don't think you even realise just how much potential the coaches and I see in you. Never compare yourself to anyone else — it's YOU vs YOU. Keep that fire in your belly and just aim to be a little better tomorrow than you were today. You don't have to be perfect — mistakes are how you learn. Take the risk, take the shot, take on the next player. If it doesn't come off, that doesn't define you — what matters is how you bounce back, chase that loose ball, and win it back. Do that, and you'll start to see the amazing player we all see. Keep being the best version of you!</p>
+          </div>
+
+          <div class="player-note" data-player-num="9">
+            <div class="player-note-head">
+              <span class="player-num-chip">#9</span>
+              <h3 class="player-note-title">Maria — Attack</h3>
+            </div>
+            <p>Maria, it has been such a joy watching you come on leaps and bounds in such a short space of time. When you first joined, positions and where to be on the pitch were all brand new to you — and look at you now! You've completely nailed pressing the other team's defence, running non-stop and snapping at their heels until they panic so you can win the ball and help the team score. You always come off the pitch rosy-cheeked and puffing because you give everything you've got in training and matches. Your touch, control, and dribbling have improved massively. Keep working hard, keep building those great friendships in the squad, and enjoy all the praise you've earned!</p>
+          </div>
+
+          <div class="player-note" data-player-num="10">
+            <div class="player-note-head">
+              <span class="player-num-chip">#10</span>
+              <h3 class="player-note-title">Skyelah — Attack</h3>
+            </div>
+            <p>Skyelah, you came to the team wanting to get your football back on track, and even when you injured your arm, you didn't let that stop you. You still turned up to training, did everything you could, and shared your knowledge and experience with the other girls. The way you always praise and recognise your teammates' efforts on the pitch shows what a fantastic team player you are. It's been brilliant seeing your ability really shine as your confidence has grown — because a confident player is an unstoppable player. You've bounced back from tough moments with real grit, and that never-give-up spirit is a credit to you. Keep enjoying your football and keep believing in yourself!</p>
+          </div>
+
+          <div class="player-note" data-player-num="11">
+            <div class="player-note-head">
+              <span class="player-num-chip">#11</span>
+              <h3 class="player-note-title">Porsche — Midfield</h3>
+            </div>
+            <p>Porsche, you are such a humble, kind girl. You play with a massive smile on your face and you're so unselfish on the ball, always looking to set up your teammates to shoot and score. You give maximum effort at every single match and training session — even if David somehow keeps your shots out at training, because when it really counts on match day, you always find the back of the net! Keep playing with that big smile, stay humble, and grab every opportunity that comes your way.</p>
+          </div>
+
+          <div class="player-note" data-player-num="12">
+            <div class="player-note-head">
+              <span class="player-num-chip">#12</span>
+              <h3 class="player-note-title">Arya — GK / Defender / Midfielder / Attacker</h3>
+            </div>
+            <p>Arya, you are the ultimate team player. Goalkeeper? No problem. Defender? No problem. Midfielder? No problem. Striker? No problem. You'll play anywhere on the pitch and smash it! I don't think you even realise how important your talent and attitude are to this squad — being ready and able to step in anywhere gives every single one of your teammates total confidence in you. You play with real swagger and aren't afraid to try new techy tricks in games. Keep that confidence high and your ability will keep shining through!</p>
+          </div>
+
+          <div class="player-note" data-player-num="13">
+            <div class="player-note-head">
+              <span class="player-num-chip">#13</span>
+              <h3 class="player-note-title">Olivia R — Midfield</h3>
+            </div>
+            <p>I've only had the chance to coach you for a short time, but it has been a real pleasure helping build your confidence back up and watching you let your football do the talking. Never be afraid to make mistakes — they're the quickest way to learn and improve. Keep bringing those dance moves you burst into between drills, because that footwork is going to leave defenders dizzy! I'm certain 2027 is going to be your year to shine.</p>
+          </div>
+
+          <div class="player-note" data-player-num="14">
+            <div class="player-note-head">
+              <span class="player-num-chip">#14</span>
+              <h3 class="player-note-title">Laci — Midfield</h3>
+            </div>
+            <p>What a brilliant addition to the team! That match when you were playing for Cumbernauld and you and Porsche went head-to-head the whole game — I could have watched that all day. Since you joined us, you've fitted straight in like you've been part of this squad forever. You keep pushing yourself, covering every blade of grass, fighting to win the ball back and either starting an attack or firing a belter into the net. Keep staying positive, keep learning from every challenge, and keep pushing all the way to the top!</p>
+          </div>
+
+          <hr class="section-divider">
+
+          <p>I have thoroughly enjoyed coaching every single one of you. My time with the team has now come to an end, and I wish you all the very best for 2027 and the rest of your football journey. Football is an incredible game — everything you've learned out on the pitch will help you in other sports, activities, and as you move up from primary to high school.</p>
+          <p>Massive congratulations on an unforgettable season. Going unbeaten in your very first year at 9v9s — and competing with and beating older, more experienced teams — is a huge credit to your hard work and effort. Even on the training nights with a bit of carry-on, you always knew how to switch it on when match day arrived!</p>
+          <p class="coach-signoff">All the best,<br>Adam</p>
+        </div>
+      </article>
+    </section>
+
+    <a id="bottomBackLink" href="index.html" class="bottom-return-btn">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+      </svg>
+      <span>Back to Videos, Audio &amp; Gallery</span>
+    </a>
+
+    <footer class="footer-note">Holytown Colts Est. 1976 • Red &amp; Black • Unbeaten</footer>
+  </main>
+
+  <script>
+    const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+    const panels = Array.from(document.querySelectorAll('.panel'));
+    let matchedNoteEl = null;
+
+    function activateCoach(coachId) {
+      tabBtns.forEach((btn) => {
+        const isActive = btn.dataset.coach === coachId;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.tabIndex = isActive ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        panel.classList.toggle('active', panel.id === 'panel-' + coachId);
+      });
+    }
+
+    tabBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activateCoach(btn.dataset.coach));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const next = tabBtns[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabBtns.length) % tabBtns.length];
+          next.focus();
+          activateCoach(next.dataset.coach);
+        }
+      });
+    });
+
+    // Carry over ?name= and ?num= personalization + highlight & jump to personal message
+    (function carryPersonalization() {
+      const params = new URLSearchParams(window.location.search);
+      const name = (params.get('name') || '').trim();
+      const num = (params.get('num') || '').trim().replace(/^#/, '');
+
+      if (window.location.search) {
+        document.getElementById('topBackLink').href = 'index.html' + window.location.search;
+        document.getElementById('bottomBackLink').href = 'index.html' + window.location.search;
+      }
+
+      if (num) {
+        document.getElementById('squadBadgeText').textContent = `SQUAD #${num}`;
+        const matchingSection = document.querySelector(`.player-note[data-player-num="${CSS.escape(num)}"]`);
+        if (matchingSection) {
+          matchingSection.classList.add('highlighted-player');
+          matchedNoteEl = matchingSection;
+          const jumpBtn = document.getElementById('personalJumpBtn');
+          const jumpText = document.getElementById('personalJumpText');
+          jumpText.textContent = name
+            ? `Read ${name}'s Personal Message from Adam`
+            : `Read Squad #${num}'s Personal Message from Adam`;
+          jumpBtn.style.display = 'inline-flex';
+          jumpBtn.addEventListener('click', () => {
+            activateCoach('adam');
+            requestAnimationFrame(() => {
+              matchingSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+          });
+        }
+      }
+
+      if (name) {
+        const greetingEl = document.getElementById('playerGreeting');
+        greetingEl.textContent = `Special Edition For ${name}`;
+        greetingEl.style.display = 'block';
+        document.title = `${name} — Coaches' Corner | HTCG15`;
+      }
+    })();
+  </script>
+</body>
+</html>

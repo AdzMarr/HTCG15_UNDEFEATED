@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coaches' Corner — Undefeated! HTCG15</title>
+  <style>
+    :root {
+      --bg-dark: #09090b;
+      --card-bg: #141417;
+      --red-primary: #dc2626;
+      --red-glow: rgba(220, 38, 38, 0.25);
+      --gold: #eab308;
+      --gold-light: #fde047;
+      --text-main: #f8fafc;
+      --text-muted: #a1a1aa;
+      --border-subtle: rgba(234, 179, 8, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at top, #2a0808 0%, var(--bg-dark) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.5rem 1.25rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8), 0 0 25px var(--red-glow);
+      text-align: center;
+    }
+
+    /* Back Navigation Link */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+      padding: 0.45rem 0.9rem;
+      background: #09090b;
+      border: 1px solid #27272a;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 999px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-btn:hover,
+    .back-btn:active {
+      color: var(--gold-light);
+      border-color: rgba(234, 179, 8, 0.5);
+    }
+
+    /* Club Crest */
+    .crest {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      margin: 0 auto 0.6rem;
+      display: block;
+      mix-blend-mode: lighten;
+      filter: drop-shadow(0 4px 12px rgba(234, 179, 8, 0.25));
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      background: rgba(234, 179, 8, 0.1);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .player-greeting {
+      display: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 0.2rem;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+      text-shadow: 0 2px 10px rgba(220, 38, 38, 0.5);
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 1.15rem;
+    }
+
+    /* 4-Coach Switchable Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.3rem;
+      background: #09090b;
+      padding: 0.35rem;
+      border-radius: 12px;
+      border: 1px solid #27272a;
+      margin-bottom: 1.25rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.65rem 0.25rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--red-primary);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(220, 38, 38, 0.45);
+    }
+
+    .panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Coach Feedback Card */
+    .coach-box {
+      background: #0d0d10;
+      border: 1px solid #27272a;
+      border-radius: 14px;
+      padding: 1.35rem 1.15rem;
+      text-align: left;
+      position: relative;
+    }
+
+    .coach-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(234, 179, 8, 0.2);
+    }
+
+    .coach-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+      border: 1px solid rgba(234, 179, 8, 0.6);
+      color: var(--gold-light);
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .coach-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+
+    .coach-role {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.15rem;
+    }
+
+    .coach-message p {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--text-main);
+      margin-bottom: 0.85rem;
+    }
+
+    .coach-message p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Highlight style for short punchy quotes */
+    .coach-message.quote-style {
+      text-align: center;
+      padding: 0.75rem 0.25rem;
+    }
+
+    .coach-message.quote-style p {
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .coach-signoff {
+      margin-top: 1rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .placeholder-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 1rem 0.5rem;
+    }
+
+    .bottom-return-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      margin-top: 1.15rem;
+      padding: 0.78rem 1rem;
+      background: linear-gradient(135deg, #ca8a04 0%, #eab308 100%);
+      color: #09090b;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(234, 179, 8, 0.25);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .bottom-return-btn:active {
+      transform: scale(0.98);
+      filter: brightness(0.95);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <a id="topBackLink" href="index.html" class="back-btn">← Back to Media Hub</a>
+
+    <!-- Holytown Colts Club Badge -->
+    <img src="LOGO-02.png?v=2" alt="Holytown Colts Football Club Badge" class="crest">
+
+    <div id="squadBadge" class="badge">HTCG15</div>
+    <div id="playerGreeting" class="player-greeting"></div>
+    <h1>Coaches' <span>Corner</span></h1>
+    <p class="subtitle">End of Season Messages — Tap a coach below</p>
+
+    <!-- 4 Coach Tabs -->
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="switchCoach('john', this)">John</button>
+      <button class="tab-btn" onclick="switchCoach('david', this)">David</button>
+      <button class="tab-btn" onclick="switchCoach('leigh', this)">Leigh</button>
+      <button class="tab-btn" onclick="switchCoach('adam', this)">Adam</button>
+    </div>
+
+    <!-- Coach 1: John Frame -->
+    <section id="panel-john" class="panel active">
+      <div class="coach-box">
+        <div class="coach-header">
+          <div class="coach-avatar">JF</div>
+          <div>
+            <div class="coach-name">John Frame</div>
+            <div class="coach-role">Coach • HTCG15</div>
+          </div>
+        </div>
+        <div class="coach-message quote-style">
+          <p>“Believe in yourself!”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coach 2: David Devine -->
+    <section id="panel-david" class="panel">
+      <div class="coach-box">
+        <div class="coach-header">
+          <div class="coach-avatar">DD</div>
+          <div>
+            <div class="coach-name">David Devine</div>
+            <div class="coach-role">Coach • HTCG15</div>
+          </div>
+        </div>
+        <div class="coach-message quote-style">
+          <p>“What a season Girls. You have surpassed my expectations by far. I am super proud of you all and love being part of this team.”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coach 3: Leigh MacAlpine -->
+    <section id="panel-leigh" class="panel">
+      <div class="coach-box">
+        <div class="coach-header">
+          <div class="coach-avatar">LM</div>
+          <div>
+            <div class="coach-name">Leigh MacAlpine</div>
+            <div class="coach-role">Coach • HTCG15</div>
+          </div>
+        </div>
+        <div class="coach-message">
+          <p>Well done, girls!</p>
+          <p>I honestly couldn’t be prouder of every single one of you. Your development this year has been nothing short of unbelievable, and seeing how far you’ve all come has been so special.</p>
+          <p>It’s not just the progress you’ve made on the pitch that makes me proud, it’s everything else too. The teamwork, the determination, the hard work, the support you show one another and, most importantly, the friendships you’ve built along the way. That’s what makes this group so special.</p>
+          <p>I feel incredibly lucky to now be a part of your journey. To be able to watch you grow, support you, celebrate your successes and hopefully help you create some amazing memories along the way is something I’m truly grateful for.</p>
+          <p>Never underestimate how special you all are or how much you have achieved together. You are an amazing bunch of girls, and I hope you always remember how far you’ve come and how much potential you have.</p>
+          <p>I’m already so excited to see what next season brings. If this year is anything to go by, the future is very bright!</p>
+          <p>Keep believing in yourselves, keep supporting each other and, most importantly, keep enjoying every minute of it.</p>
+          <p>So proud of you all.</p>
+          <p class="coach-signoff">Leigh x</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coach 4: Adam Marr -->
+    <section id="panel-adam" class="panel">
+      <div class="coach-box">
+        <div class="coach-header">
+          <div class="coach-avatar">AM</div>
+          <div>
+            <div class="coach-name">Adam Marr</div>
+            <div class="coach-role">Coach • HTCG15</div>
+          </div>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- ADD ADAM MARR'S MESSAGE BELOW                                 -->
+        <!-- Replace the placeholder <p> tags with your own paragraphs.    -->
+        <!-- Copy/paste extra <p>...</p> lines for each new paragraph.     -->
+        <!-- ============================================================= -->
+        <div class="coach-message">
+          <p class="placeholder-note">Coach Adam’s end-of-season message coming soon...</p>
+          <!-- Example format once ready:
+          <p>First paragraph goes here.</p>
+          <p>Second paragraph goes here.</p>
+          <p class="coach-signoff">Adam</p>
+          -->
+        </div>
+        <!-- ============================================================= -->
+        <!-- END ADAM MARR'S MESSAGE                                       -->
+        <!-- ============================================================= -->
+
+      </div>
+    </section>
+
+    <a id="bottomBackLink" href="index.html" class="bottom-return-btn">
+      ← Back to Videos, Audio &amp; Gallery
+    </a>
+  </main>
+
+  <script>
+    // Carry over ?name= and ?num= personalization from index.html and back again
+    (function carryPersonalization() {
+      const params = new URLSearchParams(window.location.search);
+      const rawName = params.get('name');
+      const rawNum = params.get('num');
+
+      const name = rawName ? rawName.trim() : '';
+      const num = rawNum ? rawNum.trim().replace(/^#/, '') : '';
+
+      if (window.location.search) {
+        document.getElementById('topBackLink').href = 'index.html' + window.location.search;
+        document.getElementById('bottomBackLink').href = 'index.html' + window.location.search;
+      }
+
+      if (num) {
+        document.getElementById('squadBadge').textContent = `HTCG15 • SQUAD #${num}`;
+      }
+
+      if (name) {
+        const greetingEl = document.getElementById('playerGreeting');
+        greetingEl.textContent = `For ${name}`;
+        greetingEl.style.display = 'block';
+        document.title = `${name} — Coaches' Corner | HTCG15`;
+      }
+    })();
+
+    function switchCoach(coachId, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + coachId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
